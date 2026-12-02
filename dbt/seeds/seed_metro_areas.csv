@@ -1,0 +1,45 @@
+airport_code,airport_name,city,state,metro_code,metro_name,destination_profile,latitude,longitude
+JFK,John F. Kennedy International,New York,NY,NYC,New York Metro,International Gateway,40.6413,-73.7781
+LGA,LaGuardia,New York,NY,NYC,New York Metro,Business,40.7769,-73.8740
+EWR,Newark Liberty International,Newark,NJ,NYC,New York Metro,International Gateway,40.6895,-74.1745
+ORD,Chicago O'Hare International,Chicago,IL,CHI,Chicago Metro,International Gateway,41.9742,-87.9073
+MDW,Chicago Midway International,Chicago,IL,CHI,Chicago Metro,VFR,41.7868,-87.7522
+LAX,Los Angeles International,Los Angeles,CA,LAX,Los Angeles Metro,International Gateway,33.9416,-118.4085
+BUR,Hollywood Burbank,Burbank,CA,LAX,Los Angeles Metro,Business,34.2007,-118.3585
+SNA,John Wayne Orange County,Santa Ana,CA,LAX,Los Angeles Metro,Business,33.6757,-117.8682
+ONT,Ontario International,Ontario,CA,LAX,Los Angeles Metro,VFR,34.0560,-117.6012
+LGB,Long Beach,Long Beach,CA,LAX,Los Angeles Metro,Leisure/Sun,33.8177,-118.1516
+SFO,San Francisco International,San Francisco,CA,SFO,San Francisco Bay Area,International Gateway,37.6213,-122.3790
+OAK,Oakland International,Oakland,CA,SFO,San Francisco Bay Area,VFR,37.7126,-122.2197
+SJC,San Jose Mineta International,San Jose,CA,SFO,San Francisco Bay Area,Business,37.3639,-121.9289
+DCA,Ronald Reagan Washington National,Arlington,VA,WAS,Washington DC Metro,Business,38.8512,-77.0402
+IAD,Washington Dulles International,Dulles,VA,WAS,Washington DC Metro,International Gateway,38.9531,-77.4565
+BWI,Baltimore/Washington International,Baltimore,MD,WAS,Washington DC Metro,VFR,39.1774,-76.6684
+DFW,Dallas/Fort Worth International,Dallas,TX,DFW,Dallas-Fort Worth Metro,International Gateway,32.8998,-97.0403
+DAL,Dallas Love Field,Dallas,TX,DFW,Dallas-Fort Worth Metro,Business,32.8471,-96.8518
+IAH,George Bush Intercontinental,Houston,TX,HOU,Houston Metro,International Gateway,29.9902,-95.3368
+HOU,William P. Hobby,Houston,TX,HOU,Houston Metro,VFR,29.6454,-95.2789
+MIA,Miami International,Miami,FL,MIA,South Florida Metro,International Gateway,25.7959,-80.2870
+FLL,Fort Lauderdale-Hollywood International,Fort Lauderdale,FL,MIA,South Florida Metro,Leisure/Sun,26.0742,-80.1506
+PBI,Palm Beach International,West Palm Beach,FL,MIA,South Florida Metro,Leisure/Sun,26.6832,-80.0956
+ATL,Hartsfield-Jackson Atlanta International,Atlanta,GA,ATL,Atlanta Metro,International Gateway,33.6407,-84.4277
+DEN,Denver International,Denver,CO,DEN,Denver Metro,Leisure/Sun,39.8561,-104.6737
+SEA,Seattle-Tacoma International,Seattle,WA,SEA,Seattle Metro,International Gateway,47.4502,-122.3088
+PHX,Phoenix Sky Harbor International,Phoenix,AZ,PHX,Phoenix Metro,Leisure/Sun,33.4373,-112.0078
+LAS,Harry Reid International,Las Vegas,NV,LAS,Las Vegas Metro,Leisure/Sun,36.0840,-115.1537
+MCO,Orlando International,Orlando,FL,ORL,Orlando Metro,Leisure/Sun,28.4312,-81.3081
+SFB,Orlando Sanford International,Sanford,FL,ORL,Orlando Metro,Leisure/Sun,28.7776,-81.2375
+BOS,Boston Logan International,Boston,MA,BOS,Boston Metro,International Gateway,42.3656,-71.0096
+CLT,Charlotte Douglas International,Charlotte,NC,CLT,Charlotte Metro,Business,35.2140,-80.9431
+MSP,Minneapolis-Saint Paul International,Minneapolis,MN,MSP,Minneapolis-Saint Paul,Business,44.8848,-93.2223
+DTW,Detroit Metropolitan Wayne County,Detroit,MI,DTW,Detroit Metro,Business,42.2162,-83.3554
+PHL,Philadelphia International,Philadelphia,PA,PHL,Philadelphia Metro,Business,39.8744,-75.2424
+SLC,Salt Lake City International,Salt Lake City,UT,SLC,Salt Lake City Metro,Leisure/Sun,40.7899,-111.9791
+SAN,San Diego International,San Diego,CA,SAN,San Diego Metro,Leisure/Sun,32.7338,-117.1933
+TPA,Tampa International,Tampa,FL,TPA,Tampa Bay Metro,Leisure/Sun,27.9755,-82.5332
+AUS,Austin-Bergstrom International,Austin,TX,AUS,Austin Metro,Business,30.1975,-97.6664
+BNA,Nashville International,Nashville,TN,BNA,Nashville Metro,Leisure/Sun,36.1263,-86.6774
+RDU,Raleigh-Durham International,Raleigh,NC,RDU,Research Triangle,Business,35.8801,-78.7880
+PDX,Portland International,Portland,OR,PDX,Portland Metro,Leisure/Sun,45.5898,-122.5951
+HNL,Daniel K. Inouye International,Honolulu,HI,HNL,Honolulu Metro,Leisure/Sun,21.3187,-157.9225
+ANC,Ted Stevens Anchorage International,Anchorage,AK,ANC,Anchorage Metro,Leisure/Sun,61.1743,-149.9962

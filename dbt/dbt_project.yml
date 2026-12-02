@@ -1,0 +1,48 @@
+name: "the_skies_the_limit"
+version: "0.1.0"
+config-version: 2
+
+profile: "the_skies_the_limit"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  the_skies_the_limit:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  the_skies_the_limit:
+    +schema: seeds
+    seed_carrier_metadata:
+      +column_types:
+        carrier_code: varchar
+        carrier_name: varchar
+        carrier_type: varchar
+        is_regional: boolean
+        default_mainline_parent: varchar
+    seed_metro_areas:
+      +column_types:
+        airport_code: varchar
+        metro_code: varchar
+    seed_airport_roles:
+      +column_types:
+        airport_code: varchar
+        carrier_code: varchar
+        airport_role: varchar

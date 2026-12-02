@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: bts_raw
+    description: "Raw Hive-partitioned BTS Parquet datasets stored locally (Phase 0) or in S3/Glue (Phase 1)."
+    meta:
+      external_location: "read_parquet('../data/raw/{name}/**/*.parquet', hive_partitioning=true)"
+    tables:
+      - name: t100_segment
+        description: "BTS T-100 Segment monthly capacity, departures, seats, and passengers."
+      - name: db1b_market
+        description: "BTS DB1B Market 10% quarterly O&D ticket sample."

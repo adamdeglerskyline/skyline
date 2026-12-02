@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: mart_route_monthly_performance
+    description: "Monthly route-level capacity, departures, seats, passengers, ASM, RPM, and load factor with both marketing and operating carriers."
+    columns:
+      - name: year
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: origin
+        tests: [not_null]
+      - name: dest
+        tests: [not_null]
+      - name: marketing_carrier
+        tests: [not_null]
+      - name: seats
+        tests: [not_null]
+      - name: load_factor
+        tests: [not_null]
+
+  - name: mart_market_od_quarterly
+    description: "Quarterly Origin & Destination passenger demand (10x DB1B sample), average one-way fare, and yield."
+    columns:
+      - name: year
+        tests: [not_null]
+      - name: quarter
+        tests: [not_null]
+      - name: origin
+        tests: [not_null]
+      - name: dest
+        tests: [not_null]
+      - name: ticketing_carrier
+        tests: [not_null]
+      - name: avg_one_way_fare
+        tests: [not_null]
+
+  - name: mart_airport_monthly_summary
+    description: "Monthly airport-level carrier seat share, HHI competition score, hub role, and stage length."
+    columns:
+      - name: year
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: airport_code
+        tests: [not_null]
+      - name: marketing_carrier
+        tests: [not_null]
+      - name: seat_share
+        tests: [not_null]
+      - name: airport_hhi
+        tests: [not_null]
+
+  - name: mart_airline_network_yoy
+    description: "Year-over-year airline route strategy tracker classifying routes as Added, Grown, Flat, Shrunk, or Cut."
+    columns:
+      - name: year
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: origin
+        tests: [not_null]
+      - name: dest
+        tests: [not_null]
+      - name: marketing_carrier
+        tests: [not_null]
+      - name: route_status_yoy
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Added", "Grown", "Flat", "Shrunk", "Cut"]

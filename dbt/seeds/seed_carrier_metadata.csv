@@ -1,0 +1,25 @@
+carrier_code,carrier_name,carrier_type,is_regional,default_mainline_parent
+AA,American Airlines,Legacy,false,AA
+DL,Delta Air Lines,Legacy,false,DL
+UA,United Airlines,Legacy,false,UA
+WN,Southwest Airlines,LCC,false,WN
+AS,Alaska Airlines,Legacy,false,AS
+B6,JetBlue Airways,LCC,false,B6
+NK,Spirit Airlines,ULCC,false,NK
+F9,Frontier Airlines,ULCC,false,F9
+G4,Allegiant Air,ULCC,false,G4
+HA,Hawaiian Airlines,Legacy,false,HA
+SY,Sun Country Airlines,ULCC,false,SY
+MX,Breeze Airways,LCC,false,MX
+XP,Avelo Airlines,ULCC,false,XP
+OO,SkyWest Airlines,Regional,true,
+YX,Republic Airways,Regional,true,
+MQ,Envoy Air,Regional,true,AA
+OH,PSA Airlines,Regional,true,AA
+PT,Piedmont Airlines,Regional,true,AA
+9E,Endeavor Air,Regional,true,DL
+YV,Mesa Airlines,Regional,true,UA
+G7,GoJet Airlines,Regional,true,UA
+C5,CommuteAir,Regional,true,UA
+QX,Horizon Air,Regional,true,AS
+ZW,Air Wisconsin,Regional,true,AA

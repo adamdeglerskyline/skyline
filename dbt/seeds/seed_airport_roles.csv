@@ -1,0 +1,57 @@
+airport_code,carrier_code,airport_role
+ATL,DL,Hub
+DTW,DL,Hub
+MSP,DL,Hub
+SLC,DL,Hub
+JFK,DL,Hub
+LGA,DL,Hub
+BOS,DL,Hub
+SEA,DL,Hub
+LAX,DL,Hub
+AUS,DL,Focus City
+RDU,DL,Focus City
+ORD,UA,Hub
+DEN,UA,Hub
+IAH,UA,Hub
+EWR,UA,Hub
+SFO,UA,Hub
+IAD,UA,Hub
+LAX,UA,Hub
+DFW,AA,Hub
+CLT,AA,Hub
+MIA,AA,Hub
+PHL,AA,Hub
+PHX,AA,Hub
+DCA,AA,Hub
+ORD,AA,Hub
+JFK,AA,Hub
+LGA,AA,Hub
+LAX,AA,Hub
+DEN,WN,Hub
+MDW,WN,Hub
+LAS,WN,Hub
+BWI,WN,Hub
+DAL,WN,Hub
+HOU,WN,Hub
+PHX,WN,Hub
+MCO,WN,Hub
+BNA,WN,Focus City
+AUS,WN,Focus City
+SEA,AS,Hub
+PDX,AS,Hub
+ANC,AS,Hub
+LAX,AS,Hub
+SFO,AS,Hub
+SAN,AS,Focus City
+JFK,B6,Hub
+BOS,B6,Hub
+FLL,B6,Focus City
+MCO,B6,Focus City
+DEN,F9,Hub
+MCO,F9,Focus City
+LAS,F9,Focus City
+PHL,F9,Focus City
+FLL,NK,Hub
+MCO,NK,Focus City
+LAS,NK,Focus City
+DTW,NK,Focus City
