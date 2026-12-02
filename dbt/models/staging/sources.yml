@@ -2,7 +2,8 @@ version: 2
 
 sources:
   - name: bts_raw
-    description: "Raw Hive-partitioned BTS Parquet datasets stored locally (Phase 0) or in S3/Glue (Phase 1)."
+    description: "Raw Hive-partitioned BTS Parquet datasets stored locally (DuckDB dev) or in S3/Glue (Athena prod)."
+    schema: "{{ 'skyline_raw' if target.type == 'athena' else 'main' }}"
     meta:
       external_location: "read_parquet('../data/raw/{name}/**/*.parquet', hive_partitioning=true)"
     tables:

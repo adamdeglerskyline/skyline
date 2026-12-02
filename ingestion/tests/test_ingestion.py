@@ -9,6 +9,8 @@ import duckdb
 
 from tstl_ingest.bts_db1b import ingest_db1b_market
 from tstl_ingest.bts_t100 import ingest_t100_segment
+from tstl_ingest.export_serving import MART_TABLES, export_marts_to_parquet
+from tstl_ingest.s3_sync import sync_parquet_to_s3
 from tstl_ingest.sample_data import generate_sample_data
 
 
@@ -61,3 +63,31 @@ def test_generate_sample_data_creates_both_datasets(tmp_path: Path) -> None:
     assert counts["db1b_rows"] > 1000
     assert (tmp_path / "t100_segment" / "year=2024" / "month=1").exists()
     assert (tmp_path / "db1b_market" / "year=2024" / "quarter=1").exists()
+
+
+def test_s3_sync_dry_run_preserves_hive_partitions(tmp_path: Path) -> None:
+    part_dir = tmp_path / "t100_segment" / "year=2024" / "month=1"
+    part_dir.mkdir(parents=True)
+    (part_dir / "data_0.parquet").write_bytes(b"PAR1")
+
+    uris = sync_parquet_to_s3(
+        tmp_path / "t100_segment",
+        bucket="raw-us-east-1-skyline",
+        prefix="t100_segment",
+        dry_run=True,
+    )
+    assert uris == ["s3://raw-us-east-1-skyline/t100_segment/year=2024/month=1/data_0.parquet"]
+
+
+def test_export_marts_to_parquet(tmp_path: Path) -> None:
+    db_path = tmp_path / "test.duckdb"
+    con = duckdb.connect(str(db_path))
+    con.execute("CREATE SCHEMA main_marts")
+    for tbl in MART_TABLES:
+        con.execute(f"CREATE TABLE main_marts.{tbl} AS SELECT 2024 AS year, 1 AS val")
+    con.close()
+
+    out_dir = tmp_path / "serving"
+    counts = export_marts_to_parquet(db_path, out_dir)
+    assert all(counts[t] == 1 for t in MART_TABLES)
+    assert all((out_dir / f"{t}.parquet").exists() for t in MART_TABLES)

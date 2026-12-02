@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-test-dbt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python
+        run: uv python install 3.10
+
+      - name: Install dependencies
+        run: uv sync --project ingestion --extra dev
+
+      - name: Ruff lint
+        run: uv run --project ingestion ruff check ingestion
+
+      - name: Run unit tests
+        run: uv run --project ingestion pytest ingestion/tests -v
+
+      - name: Generate sample BTS data
+        run: uv run --project ingestion python -m tstl_ingest.sample_data --output-dir data/raw
+
+      - name: Run dbt build & data quality tests (DuckDB)
+        working-directory: dbt
+        run: |
+          cp profiles.yml.example profiles.yml
+          uv run --project ../ingestion dbt build --profiles-dir . --target dev
+
+      - name: Export marts to serving Parquet
+        run: uv run --project ingestion python -m tstl_ingest.export_serving --duckdb-path data/warehouse.duckdb --target parquet --output-dir data/serving
+
+  terraform-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Format Check
+        working-directory: infra
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Validate
+        working-directory: infra
+        run: |
+          terraform init -backend=false
+          terraform validate

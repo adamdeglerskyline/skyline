@@ -8,7 +8,14 @@ cleaned as (
     select
         cast(year as integer) as year,
         cast(month as integer) as month,
-        make_date(cast(year as integer), cast(month as integer), 1) as flight_month,
+        cast(
+            concat(
+                cast(year as varchar),
+                '-',
+                lpad(cast(month as varchar), 2, '0'),
+                '-01'
+            ) as date
+        ) as flight_month,
         upper(trim(operating_carrier)) as operating_carrier,
         upper(trim(origin)) as origin,
         upper(trim(dest)) as dest,

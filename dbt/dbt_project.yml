@@ -26,6 +26,8 @@ models:
     marts:
       +materialized: table
       +schema: marts
+      +table_type: "{{ 'iceberg' if target.type == 'athena' else none }}"
+      +format: "{{ 'parquet' if target.type == 'athena' else none }}"
 
 seeds:
   the_skies_the_limit:

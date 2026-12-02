@@ -1,0 +1,7 @@
+# Copy this file to terraform.tfvars (gitignored) and fill in your exact values.
+aws_region                    = "us-east-1"
+raw_bucket_name               = "raw-<your-region-unique-namespace>"
+athena_results_bucket_name    = "athena-results-<your-region-unique-namespace>"
+iceberg_warehouse_bucket_name = "iceberg-warehouse-<your-region-unique-namespace>"
+budget_alert_email            = "you@example.com"
+monthly_budget_limit_usd      = "10"
